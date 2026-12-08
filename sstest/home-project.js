@@ -163,6 +163,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   let trayHoverIdx = null;
   let trayResizeTimer = 0;
   const trayCanHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const trayMobileMq = window.matchMedia('(max-width: 960px)');
+
+  function isGalleryTrayMobile() {
+    return trayMobileMq.matches;
+  }
+
+  function syncGalleryTrayVisibility() {
+    if (!galleryTray) return;
+    galleryTray.hidden = isGalleryTrayMobile();
+  }
 
   function trayThumbW() {
     return galleryTrayScroll?.clientWidth || 120;
@@ -247,6 +257,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function rebuildGalleryTray() {
     if (!galleryTrayScroll) return;
+    syncGalleryTrayVisibility();
+    if (isGalleryTrayMobile()) return;
     trayRatios.length = 0;
     trayHoverIdx = null;
     galleryTrayScroll.innerHTML = '';
@@ -674,6 +686,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   window.addEventListener('resize', () => {
     if (!document.body.classList.contains('sh-project-open')) return;
+    syncGalleryTrayVisibility();
+    if (isGalleryTrayMobile()) return;
     window.clearTimeout(trayResizeTimer);
     trayResizeTimer = window.setTimeout(
       () => layoutGalleryTray(false),
@@ -728,7 +742,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.add('sh-project-open');
         project.classList.add('sh-project-is-open');
         syncProgress();
-        if (galleryTray) galleryTray.hidden = false;
+        syncGalleryTrayVisibility();
         overview?.querySelectorAll('.projectOverview__asset img').forEach((img) => {
           img.loading = 'eager';
         });

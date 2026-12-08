@@ -1411,11 +1411,13 @@ body.sh-project-panel-open .sh-gallery-tray {
   pointer-events: none;
 }
 
-@media (max-width: 719px) {
+@media (max-width: 960px) {
+  #shGalleryTray,
   .sh-gallery-tray {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
+    opacity: 0 !important;
   }
 }
 
