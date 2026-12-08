@@ -7,6 +7,7 @@ function shOccamsTextPath(n) {
 window.SH_HERO_MOBILE_FOCUS = {
   'charreada-maptia-2015': '90% 48%',
   'charro-pre-23': '85% 50%',
+  'occams-razor': '70% 50%',
 };
 
 window.SH_OCCAMS_GALLERY_PAIRS = [
