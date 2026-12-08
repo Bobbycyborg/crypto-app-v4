@@ -1413,8 +1413,9 @@ body.sh-project-panel-open .sh-gallery-tray {
 
 @media (max-width: 719px) {
   .sh-gallery-tray {
-    width: 96px;
-    padding-left: 6px;
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }
 
@@ -1477,6 +1478,15 @@ body.sh-project-panel-open .sh-gallery-tray {
   max-height: 100% !important;
   object-fit: contain !important;
   opacity: 1 !important;
+}
+
+#project .asset--text-page {
+  background: #fff !important;
+}
+
+#project .asset--text-page img {
+  object-fit: contain !important;
+  object-position: center center !important;
 }
 
 #project .asset .responsive-image.is-loaded img,

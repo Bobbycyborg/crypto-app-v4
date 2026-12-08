@@ -1,6 +1,49 @@
+function shOccamsTextPath(n) {
+  return `text/Text-${String(n).padStart(2, '0')}.jpg?v=32`;
+}
+
+/** Steve order: Occam's Razor PDF (5 pairs) + remaining 5 photo/text pairs. Sanity photos = Occams_001…010 in slot order. */
+window.SH_OCCAMS_GALLERY_PAIRS = [
+  [8, 1],
+  [4, 2],
+  [6, 5],
+  [5, 6],
+  [1, 8],
+  [2, 3],
+  [3, 4],
+  [7, 7],
+  [9, 9],
+  [10, 10],
+];
+
+function shApplyOccamsGalleryOrder(manifests) {
+  const m = manifests['occams-razor'];
+  if (!m?.images?.length) return;
+  const photos = m.images.filter((url) => !String(url).includes('/text/Text-'));
+  if (photos.length < 10) return;
+  const byNum = {};
+  photos.slice(0, 10).forEach((url, i) => {
+    byNum[i + 1] = url;
+  });
+  const merged = [];
+  for (const [photoNum, textNum] of window.SH_OCCAMS_GALLERY_PAIRS) {
+    const photo = byNum[photoNum];
+    if (photo) merged.push(photo);
+    if (textNum) merged.push(shOccamsTextPath(textNum));
+  }
+  m.images = merged;
+  if (!isRemote(m.hero) || !byNum[8]) return;
+  m.hero = byNum[8];
+}
+
+function isRemote(url) {
+  return typeof url === 'string' && /^https?:\/\//.test(url);
+}
+
 function shApplySanitySnapshot(snap) {
   if (!snap?.manifests || !Object.keys(snap.manifests).length) return false;
   window.SH_PROJECT_MANIFESTS = snap.manifests;
+  shApplyOccamsGalleryOrder(window.SH_PROJECT_MANIFESTS);
   window.SH_PROJECT_ORDER = snap.order || Object.keys(snap.manifests);
   return true;
 }
@@ -22,9 +65,10 @@ function shLoadSanitySnapshot() {
 window.SH_SANITY_READY = (async () => {
   const query =
     '*[_type == "project" && defined(title)] | order(orderRank asc) { _id, title, "slug": slug.current, text, link, perRow, "hero": hero.asset->url, "images": images[].asset->url }';
-  const url =
+  const direct =
     'https://kkt6i72t.api.sanity.io/v2024-01-01/data/query/production?query=' +
     encodeURIComponent(query);
+  const url = location.protocol === 'file:' ? 'http://127.0.0.1:8082/sanity-live' : direct;
 
   let live = false;
   try {
@@ -56,6 +100,7 @@ window.SH_SANITY_READY = (async () => {
       }
       if (order.length) {
         window.SH_PROJECT_MANIFESTS = manifests;
+        shApplyOccamsGalleryOrder(window.SH_PROJECT_MANIFESTS);
         window.SH_PROJECT_ORDER = order;
         live = true;
       }

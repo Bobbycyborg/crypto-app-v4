@@ -45,18 +45,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     return typeof file === 'string' && /^https?:\/\//.test(file);
   }
 
+  function isBundledTextPage(projectId, file) {
+    return projectId === 'occams-razor' && typeof file === 'string' && file.startsWith('text/');
+  }
+
   function imgTag(url, kind, eager) {
     return (window.shImgTag && window.shImgTag(url, kind, { eager })) || '';
   }
 
   function gallerySrc(projectId, file) {
     if (isRemote(file)) return file;
-    if (window.SH_SANITY_ONLY) throw new Error(`Local img blocked: ${projectId}/${file}`);
+    if (window.SH_SANITY_ONLY && !isBundledTextPage(projectId, file)) {
+      throw new Error(`Local img blocked: ${projectId}/${file}`);
+    }
     return `img/${projectId}/${file}`;
   }
 
   function overviewSrc(projectId, file) {
     if (isRemote(file)) return file;
+    if (isBundledTextPage(projectId, file)) return `img/${projectId}/${file}`;
     if (window.SH_SANITY_ONLY) throw new Error(`Local overview blocked: ${projectId}/${file}`);
     return `img/${projectId}/${OVERVIEW_DIR}${file}`;
   }
@@ -70,10 +77,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     scroller.innerHTML = manifest.images
       .map((file, i) => {
         const src = gallerySrc(id, file);
+        const textPage = isBundledTextPage(id, file);
         const img =
           imgTag(src, 'gallery', i === 0) ||
           `<img src="${src}" alt="" loading="lazy" decoding="async">`;
-        return `<div class="asset asset--image asset--fullscreen" data-asset-index="${i}"><div class="responsive-image">${img}</div></div>`;
+        const extra = textPage ? ' asset--text-page' : '';
+        return `<div class="asset asset--image asset--fullscreen${extra}" data-asset-index="${i}"><div class="responsive-image">${img}</div></div>`;
       })
       .join('');
     if (overviewGrid) {
@@ -144,6 +153,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function toOverviewSrc(src) {
     if (!src) return src;
     if (isRemote(src)) return src;
+    if (src.includes('/text/Text-')) return src;
     if (window.SH_SANITY_ONLY) throw new Error(`Local tray src blocked: ${src}`);
     if (src.includes('/overview/')) return src;
     return src.replace(/^(img\/[^/]+\/)(?!overview\/)/, '$1overview/');
@@ -678,15 +688,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     overviewResizeTimer = window.setTimeout(() => refitOverviewLayout(), 80);
   });
 
+  function getProjectPanel() {
+    if (document.body.classList.contains('sh-project-panel-overview')) return 'overview';
+    if (document.body.classList.contains('sh-project-panel-info')) return 'info';
+    return 'gallery';
+  }
+
   function setPanel(mode) {
-    project.dataset.shPanel = mode || 'gallery';
     const isInfo = mode === 'info';
     const isOverview = mode === 'overview';
+    project.dataset.shPanel = isInfo ? 'info' : isOverview ? 'overview' : 'gallery';
     document.body.classList.toggle('sh-project-panel-info', isInfo);
     document.body.classList.toggle('sh-project-panel-overview', isOverview);
     document.body.classList.toggle('sh-project-panel-open', isInfo || isOverview);
     if (isOverview) runOverviewStagger();
     else resetOverviewLayout();
+  }
+
+  function projectBack() {
+    if (getProjectPanel() !== 'gallery') {
+      setPanel('gallery');
+      return;
+    }
+    closeProject();
   }
 
   async function openProject(projectId) {
@@ -719,7 +743,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.documentElement.setAttribute('location', 'index');
     project.hidden = true;
     if (galleryTray) galleryTray.hidden = true;
-    setPanel(null);
+    setPanel('gallery');
   }
 
   window.shOpenProject = openProject;
@@ -827,9 +851,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
     const action = btn.getAttribute('data-action');
-  if (action === 'default') {
-      if (project.dataset.shPanel && project.dataset.shPanel !== 'gallery') setPanel('gallery');
-      else closeProject();
+    if (action === 'default') {
+      e.preventDefault();
+      e.stopPropagation();
+      projectBack();
       return;
     }
     if (action === 'info') setPanel('info');
