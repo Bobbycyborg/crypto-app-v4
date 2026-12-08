@@ -6,6 +6,7 @@ function shOccamsTextPath(n) {
 /** Home hero crop on portrait (≤960px): project slug → CSS object-position. */
 window.SH_HERO_MOBILE_FOCUS = {
   'charreada-maptia-2015': '90% 48%',
+  'charro-pre-23': '85% 50%',
 };
 
 window.SH_OCCAMS_GALLERY_PAIRS = [
