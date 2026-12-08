@@ -3,6 +3,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   const stage = document.getElementById('shFadeStage');
   if (!stage) return;
 
+  function heroMobileFocusAttr(projectId) {
+    const focus = window.SH_HERO_MOBILE_FOCUS?.[projectId];
+    if (!focus) return '';
+    const pos =
+      typeof focus === 'string'
+        ? focus
+        : `${focus.x ?? 50}% ${focus.y ?? 50}%`;
+    return ` data-hero-focus style="--sh-hero-focus:${pos}"`;
+  }
+
   function mountFadeFrames() {
     const items = window.shHomeGalleryItems ? window.shHomeGalleryItems() : [];
     if (items.length < 2) return null;
@@ -12,7 +22,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const img =
           (window.shImgTag && window.shImgTag(item.src, 'gallery', { eager: i === 0 })) ||
           `<img src="${item.src}" alt="" decoding="async" loading="lazy">`;
-        return `<div class="responsive-image sh-frame" data-src="${item.src}" data-project="${item.project || 'dungeness'}">${img}</div>`;
+        const project = item.project || 'dungeness';
+        return `<div class="responsive-image sh-frame" data-src="${item.src}" data-project="${project}"${heroMobileFocusAttr(project)}>${img}</div>`;
       })
       .join('');
     return [...stage.querySelectorAll('.sh-frame')];

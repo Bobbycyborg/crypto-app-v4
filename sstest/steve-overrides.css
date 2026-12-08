@@ -853,6 +853,12 @@ body #homepage .featureProject--FullViewport {
   opacity: 1 !important;
 }
 
+@media (max-width: 960px) {
+  #shFadeStage .sh-frame[data-hero-focus] img {
+    object-position: var(--sh-hero-focus, center center) !important;
+  }
+}
+
 .indexToggle.view-switch::before,
 .indexToggle.view-switch::after {
   display: none !important;

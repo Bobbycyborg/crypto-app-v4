@@ -3,6 +3,11 @@ function shOccamsTextPath(n) {
 }
 
 /** Steve order: Occam's Razor PDF (5 pairs) + remaining 5 photo/text pairs. Sanity photos = Occams_001…010 in slot order. */
+/** Home hero crop on portrait (≤960px): project slug → CSS object-position. */
+window.SH_HERO_MOBILE_FOCUS = {
+  // e.g. 'dungeness': '35% 50%',
+};
+
 window.SH_OCCAMS_GALLERY_PAIRS = [
   [8, 1],
   [4, 2],
@@ -32,8 +37,6 @@ function shApplyOccamsGalleryOrder(manifests) {
     if (textNum) merged.push(shOccamsTextPath(textNum));
   }
   m.images = merged;
-  if (!isRemote(m.hero) || !byNum[8]) return;
-  m.hero = byNum[8];
 }
 
 function isRemote(url) {
