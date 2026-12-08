@@ -148,6 +148,137 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!progressCurrent || !assets.length) return;
     progressCurrent.textContent = pad2(Math.min(assets.length, currentIndex() + 1));
     setGalleryTrayActive(currentIndex(), false);
+    syncShareUrl();
+  }
+
+  function shareBaseUrl() {
+    if (window.SH_SHARE_BASE) return String(window.SH_SHARE_BASE).replace(/\/$/, '');
+    if (location.protocol === 'file:') return 'https://bobby.olivergoodrum.com/sstest';
+    return `${location.origin}${location.pathname.replace(/\/$/, '') || location.pathname}`;
+  }
+
+  function buildShareUrl(projectId, photoOneBased) {
+    const url =
+      location.protocol === 'file:'
+        ? new URL(`${shareBaseUrl()}/`)
+        : new URL(window.location.href);
+    url.searchParams.set('project', projectId);
+    url.searchParams.set('photo', String(photoOneBased));
+    return url.href;
+  }
+
+  function syncShareUrl() {
+    if (!document.body.classList.contains('sh-project-open') || !isGalleryView()) return;
+    const pid = project.dataset.shProject;
+    if (!pid || !assets.length) return;
+    if (location.protocol === 'file:') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', pid);
+    url.searchParams.set('photo', String(currentIndex() + 1));
+    history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function clearShareUrl() {
+    if (location.protocol === 'file:') return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    url.searchParams.delete('photo');
+    const q = url.searchParams.toString();
+    history.replaceState(null, '', `${url.pathname}${q ? `?${q}` : ''}${url.hash}`);
+  }
+
+  const shareCluster = document.getElementById('shShareCluster');
+  const shareCol = document.getElementById('shShareCol');
+  const sharePhotoBtn = shareCluster?.querySelector('.sh-share-photo');
+  const shareEmailPanel = document.getElementById('shShareEmailPanel');
+  const shareLinkInput = document.getElementById('shShareLink');
+  const shareEmailInput = document.getElementById('shShareEmail');
+  const shareCopiedEl = document.getElementById('shShareCopied');
+  const shareCopyInlineBtn = shareEmailPanel?.querySelector('[data-action="share-copy-inline"]');
+  const shareCopyTip = shareCluster?.querySelector('.sh-share-tip--copy');
+  let shareCopyTipTimer = null;
+
+  function shareLinkNow() {
+    const pid = project.dataset.shProject;
+    if (!pid || !assets.length) return '';
+    return buildShareUrl(pid, currentIndex() + 1);
+  }
+
+  function positionShareEmailPanel() {
+    if (!shareEmailPanel || shareEmailPanel.hidden || !sharePhotoBtn) return;
+    const anchor = sharePhotoBtn.getBoundingClientRect();
+    const gap = 10;
+    const panelRect = shareEmailPanel.getBoundingClientRect();
+    const panelW = panelRect.width || shareEmailPanel.offsetWidth || 420;
+    let left = anchor.left;
+    const maxLeft = window.innerWidth - panelW - 8;
+    if (left > maxLeft) left = Math.max(8, maxLeft);
+    shareEmailPanel.style.left = `${Math.round(left)}px`;
+    shareEmailPanel.style.top = `${Math.round(anchor.bottom + gap)}px`;
+  }
+
+  function closeShareEmailPanel() {
+    if (!shareEmailPanel) return;
+    shareEmailPanel.hidden = true;
+    shareEmailPanel.setAttribute('aria-hidden', 'true');
+    shareEmailPanel.style.left = '';
+    shareEmailPanel.style.top = '';
+    shareCluster?.classList.remove('is-email-open');
+  }
+
+  function openShareEmailPanel() {
+    const link = shareLinkNow();
+    if (!link || !shareEmailPanel) return;
+    if (shareLinkInput) shareLinkInput.value = link;
+    if (shareCopiedEl) shareCopiedEl.hidden = true;
+    shareCopyInlineBtn?.classList.remove('is-copied');
+    if (shareCopyInlineBtn) shareCopyInlineBtn.textContent = 'Copy link';
+    shareEmailPanel.hidden = false;
+    shareEmailPanel.setAttribute('aria-hidden', 'false');
+    shareCluster?.classList.add('is-email-open', 'is-touch-open');
+    positionShareEmailPanel();
+    window.requestAnimationFrame(positionShareEmailPanel);
+    window.setTimeout(() => shareEmailInput?.focus(), 0);
+  }
+
+  function flashCopyTip() {
+    if (!shareCopyTip) return;
+    const prev = shareCopyTip.textContent;
+    shareCopyTip.textContent = 'Copied';
+    shareCopyTip.classList.add('is-copied', 'is-visible');
+    if (shareCopyTipTimer) window.clearTimeout(shareCopyTipTimer);
+    shareCopyTipTimer = window.setTimeout(() => {
+      shareCopyTip.textContent = prev;
+      shareCopyTip.classList.remove('is-copied', 'is-visible');
+    }, 1800);
+  }
+
+  async function writeShareClipboard(link) {
+    if (!link) return;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(link);
+      else shareLinkInput?.select();
+    } catch (_) {
+      shareLinkInput?.select();
+    }
+  }
+
+  async function copyShareLink() {
+    const link = shareLinkNow();
+    if (!link) return;
+    await writeShareClipboard(link);
+    flashCopyTip();
+  }
+
+  async function copyShareLinkInline() {
+    const link = shareLinkInput?.value || shareLinkNow();
+    if (!link) return;
+    await writeShareClipboard(link);
+    if (shareCopiedEl) shareCopiedEl.hidden = false;
+    if (shareCopyInlineBtn) {
+      shareCopyInlineBtn.textContent = 'Copied';
+      shareCopyInlineBtn.classList.add('is-copied');
+    }
   }
 
   function toOverviewSrc(src) {
@@ -727,8 +858,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     closeProject();
   }
 
-  async function openProject(projectId) {
+  async function openProject(projectId, opts = {}) {
     const pid = projectId || defaultProjectId();
+    const bootPhoto = opts.photo != null ? Number(opts.photo) : NaN;
     setPanel('gallery');
     mountFromManifest(await ensureManifest(pid));
     document.documentElement.setAttribute('location', pid);
@@ -741,8 +873,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       requestAnimationFrame(() => {
         document.body.classList.add('sh-project-open');
         project.classList.add('sh-project-is-open');
+        const idx = Number.isFinite(bootPhoto)
+          ? Math.min(Math.max(0, bootPhoto - 1), Math.max(0, assets.length - 1))
+          : 0;
+        scroller.scrollLeft = idx * slideWidth();
         syncProgress();
         syncGalleryTrayVisibility();
+        syncShareUrl();
         overview?.querySelectorAll('.projectOverview__asset img').forEach((img) => {
           img.loading = 'eager';
         });
@@ -751,6 +888,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function closeProject() {
+    closeShareEmailPanel();
     document.body.classList.remove('sh-project-open');
     project.classList.remove('sh-project-is-open');
     document.documentElement.setAttribute('type', 'homepage');
@@ -758,6 +896,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     project.hidden = true;
     if (galleryTray) galleryTray.hidden = true;
     setPanel('gallery');
+    clearShareUrl();
   }
 
   window.shOpenProject = openProject;
@@ -811,7 +950,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!isGalleryView()) return;
     if (
       e.target.closest(
-        'button, a, [data-action], .projectTopNav, .projectBottomNav, .projectNavCloseButton, .sh-gallery-tray'
+        'button, a, [data-action], .projectTopNav, .projectBottomNav, .projectNavCloseButton, .sh-gallery-tray, .sh-share-photo'
       )
     ) {
       clearGalleryNavSide();
@@ -873,6 +1012,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if (action === 'info') setPanel('info');
     if (action === 'overview') setPanel('overview');
+    if (action === 'share-copy-link') {
+      e.preventDefault();
+      e.stopPropagation();
+      copyShareLink();
+    }
+    if (action === 'share-email-toggle') {
+      e.preventDefault();
+      e.stopPropagation();
+      if (shareEmailPanel?.hidden) openShareEmailPanel();
+      else closeShareEmailPanel();
+    }
+  });
+
+  shareEmailPanel?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    if (action === 'share-email-close') {
+      e.preventDefault();
+      closeShareEmailPanel();
+    }
+    if (action === 'share-copy-inline') {
+      e.preventDefault();
+      copyShareLinkInline();
+    }
+  });
+
+  shareCluster?.addEventListener('pointerenter', () => {
+    if (window.matchMedia('(hover: hover)').matches) shareCluster.classList.remove('is-touch-open');
+  });
+
+  shareCluster?.addEventListener('pointerdown', () => {
+    if (window.matchMedia('(hover: none)').matches) shareCluster.classList.add('is-touch-open');
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (shareCol?.contains(e.target) || shareEmailPanel?.contains(e.target)) return;
+    closeShareEmailPanel();
+    shareCluster?.classList.remove('is-touch-open');
+  });
+
+  window.addEventListener('resize', () => {
+    if (!shareEmailPanel?.hidden) positionShareEmailPanel();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || shareEmailPanel?.hidden) return;
+    closeShareEmailPanel();
   });
 
   overview?.addEventListener('click', (e) => {
@@ -884,4 +1071,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     setPanel('gallery');
     syncProgress();
   });
+
+  const bootParams = new URLSearchParams(location.search);
+  const bootProject = bootParams.get('project');
+  if (bootProject) {
+    const bootPhoto = Number(bootParams.get('photo') || '1');
+    await openProject(bootProject, { photo: Number.isFinite(bootPhoto) ? bootPhoto : 1 });
+  }
 });

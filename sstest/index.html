@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
   <title>Stephen Howse</title>
   <link rel="stylesheet" href="assets/sb-main.css?v=sh1">
-  <link rel="stylesheet" href="steve-overrides.css?v=hero-focus1">
+  <link rel="stylesheet" href="steve-overrides.css?v=share-hover5">
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/HelveticaNowText-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/HelveticaNowText-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/Caslon540LTStd-Roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -806,7 +806,7 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
           
           <a class="menuAbout__contactItem" href="mailto:hello@stephenhowse.com" target="_blank" rel="noopener">hello@stephenhowse.com</a>
           
-          <a class="menuAbout__contactItem" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a class="menuAbout__contactItem" href="https://www.instagram.com/stevestills/" target="_blank" rel="noopener">Instagram</a>
           
         </div>
       </div>
@@ -898,10 +898,26 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
 
   <section class="page-wrapper" id="project" hidden data-sh-project>
     <nav class="projectTopNav">
-      <div class="projectTopNav__progressIndicator">
-        <span class="projectTopNav__progressCurrent">01</span>
-        <span class="projectTopNav__progressSeparator">-</span>
-        <span class="projectTopNav__progressTotal">46</span>
+      <div class="projectTopNav__shareCol" id="shShareCol">
+        <div class="projectTopNav__lead">
+          <div class="projectTopNav__progressIndicator">
+            <span class="projectTopNav__progressCurrent">01</span>
+            <span class="projectTopNav__progressSeparator">-</span>
+            <span class="projectTopNav__progressTotal">46</span>
+          </div>
+          <div class="sh-share-cluster" id="shShareCluster">
+            <span class="sh-share-slot sh-share-slot--copy">
+              <button type="button" class="sh-share-photo" data-action="share-copy-link" aria-label="Copy link to this image">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>
+              </button>
+              <span class="sh-share-tip sh-share-tip--copy">Click to copy link</span>
+            </span>
+            <span class="sh-share-slot sh-share-slot--email">
+              <button type="button" class="sh-share-email" data-action="share-email-toggle" aria-label="Enter their email">@</button>
+              <span class="sh-share-tip sh-share-tip--email">Enter their email</span>
+            </span>
+          </div>
+        </div>
       </div>
       <h1 class="projectTopNav__name">Dungeness</h1>
     </nav>
@@ -970,13 +986,29 @@ Documentary study on the Kent coast.</p>
   </section>
 
 </div>
+<div id="shShareEmailPanel" class="sh-share-panel" hidden aria-hidden="true">
+  <div class="sh-share-panel__head">
+    <button type="button" class="sh-share-panel__close" data-action="share-email-close" aria-label="Close"><span aria-hidden="true">×</span></button>
+    <span class="sh-share-panel__title">Share this image</span>
+  </div>
+  <div class="sh-share-panel__body">
+    <div class="sh-share-panel__row">
+      <input id="shShareLink" class="sh-share-panel__input" type="text" readonly>
+      <button type="button" class="sh-share-panel__copy" data-action="share-copy-inline">Copy link</button>
+    </div>
+    <p class="sh-share-panel__copied" id="shShareCopied" hidden>Copied</p>
+    <label class="sh-share-panel__label" for="shShareEmail">Their email (optional)</label>
+    <input id="shShareEmail" class="sh-share-panel__input" type="email" name="share-email" placeholder="friend@example.com" autocomplete="email">
+    <p class="sh-share-panel__note">Copy the link, then paste it in your own email or chat.</p>
+  </div>
+</div>
 <div id="page-overlay"></div>
 <script src="image-delivery.js?v=sanity6"></script>
 <script src="projects-manifest.js?v=sanity6"></script>
 <script src="sanity-projects.js?v=hero-focus5"></script>
 <script src="home-catalog.js?v=sanity6"></script>
 <script src="home-fade.js?v=hero-focus1"></script>
-<script src="home-ui.js?v=menu6"></script>
-<script src="home-project.js?v=tray-hide-m2"></script>
+<script src="home-ui.js?v=menu-hide4"></script>
+<script src="home-project.js?v=share-hover5"></script>
 </body>
 </html>

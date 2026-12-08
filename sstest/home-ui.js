@@ -63,9 +63,36 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function closeMenu() {
     if (!menu) return;
-    menu.classList.remove('menu--isExpanded', 'menu--isAboutVisible');
-    delete menu.dataset.subMenuLocation;
-    syncMenuOpen();
+    if (!menu.classList.contains('menu--isExpanded') || menu.classList.contains('menu--isClosing')) return;
+
+    menu.classList.add('menu--isClosing');
+    const px = `${menu.getBoundingClientRect().width}px`;
+    menu.style.setProperty('width', px, 'important');
+    menu.style.setProperty('max-width', px, 'important');
+    void menu.offsetWidth;
+    menu.style.setProperty('width', '0px', 'important');
+    menu.style.setProperty('max-width', '0px', 'important');
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      menu.removeEventListener('transitionend', onWidthEnd);
+      window.clearTimeout(fallback);
+      menu.style.removeProperty('width');
+      menu.style.removeProperty('max-width');
+      menu.classList.remove('menu--isExpanded', 'menu--isAboutVisible', 'menu--isClosing');
+      delete menu.dataset.subMenuLocation;
+      syncMenuOpen();
+    };
+
+    const onWidthEnd = (e) => {
+      if (e.target !== menu || e.propertyName !== 'width') return;
+      finish();
+    };
+
+    menu.addEventListener('transitionend', onWidthEnd);
+    const fallback = window.setTimeout(finish, 560);
   }
 
   const MENU_TITLES = {

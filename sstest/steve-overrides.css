@@ -85,16 +85,19 @@
   z-index: var(--sh-z-menu) !important;
   pointer-events: auto !important;
   clip: auto !important;
-  width: 640px !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   overflow: visible !important;
-  left: 50% !important;
+  left: auto !important;
   top: 10px !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
+  right: var(--sh-gutter) !important;
+  transform: none !important;
+  transform-origin: top right !important;
   isolation: isolate !important;
+  width: min(640px, calc(100vw - (2 * var(--sh-gutter)))) !important;
+  max-width: calc(100vw - (2 * var(--sh-gutter))) !important;
+  box-sizing: border-box !important;
   transition:
     width var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1),
     border-radius var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1) !important;
@@ -142,7 +145,17 @@
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible {
-  width: 420px !important;
+  width: min(420px, calc(100vw - (2 * var(--sh-gutter)))) !important;
+}
+
+/* Hide only — same width reveal, reversed (top-right pin) */
+.menu.menu--isExpanded.menu--isClosing {
+  overflow: hidden !important;
+  pointer-events: none !important;
+  transition:
+    width var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1),
+    max-width var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1),
+    border-radius var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1) !important;
 }
 
 .menu.menu--isExpanded .subNav__container {
@@ -1060,7 +1073,10 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
   .menu.menu--isExpanded {
     top: calc(var(--sh-header-band) + 8px) !important;
     width: min(360px, calc(100vw - (2 * var(--sh-gutter)))) !important;
-    max-width: calc(100vw - (2 * var(--sh-gutter))) !important;
+  }
+
+  .menu.menu--isExpanded.menu--isAboutVisible {
+    width: min(360px, calc(100vw - (2 * var(--sh-gutter)))) !important;
   }
 
   .shHeader--desktop {
@@ -1214,6 +1230,261 @@ body.sh-project-open #homepage {
 }
 
 body.sh-project-open .indexToggle.view-switch {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.projectTopNav__shareCol {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  pointer-events: none !important;
+}
+
+.projectTopNav__lead {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55em !important;
+  pointer-events: auto !important;
+}
+
+.sh-share-cluster {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.sh-share-slot {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+.sh-share-slot--email {
+  max-width: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  transform: translateX(-4px);
+  transition:
+    max-width 0.22s ease,
+    opacity 0.18s ease,
+    transform 0.22s ease,
+    margin 0.22s ease;
+  margin-left: 0 !important;
+}
+
+.sh-share-cluster:hover .sh-share-slot--email,
+.sh-share-cluster:focus-within .sh-share-slot--email,
+.sh-share-cluster.is-touch-open .sh-share-slot--email,
+.sh-share-cluster.is-email-open .sh-share-slot--email {
+  max-width: 2.2em !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  transform: translateX(0);
+  margin-left: 0.4em !important;
+}
+
+.sh-share-photo,
+.sh-share-email {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  cursor: pointer !important;
+  opacity: 0.92;
+}
+
+.sh-share-photo {
+  line-height: 0 !important;
+}
+
+.sh-share-email {
+  font: 13px/1 HelveticaNowText, Helvetica, Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+.sh-share-photo:hover,
+.sh-share-email:hover,
+.sh-share-cluster:hover .sh-share-photo {
+  opacity: 1;
+}
+
+.sh-share-tip {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 8px;
+  font: 10px/1.25 HelveticaNowText, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: #fff;
+  background: #111;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: calc(var(--sh-z-menu) + 1);
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.sh-share-tip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sh-share-slot--copy:hover .sh-share-tip--copy,
+.sh-share-slot--copy:focus-within .sh-share-tip--copy,
+.sh-share-tip--copy.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sh-share-slot--email:hover .sh-share-tip--email,
+.sh-share-slot--email:focus-within .sh-share-tip--email {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sh-share-tip.is-copied {
+  background: #3d6b4f;
+}
+
+.sh-share-panel {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: min(420px, calc(100vw - 16px));
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 12px;
+  pointer-events: auto !important;
+  z-index: calc(var(--sh-z-menu) + 2) !important;
+  mix-blend-mode: normal !important;
+  background: #f7f7f7 !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+body:not(.sh-project-open) .sh-share-panel,
+body.sh-project-panel-open .sh-share-panel {
+  display: none !important;
+}
+
+.sh-share-panel[hidden] {
+  display: none !important;
+}
+
+.sh-share-panel__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 36px;
+  box-sizing: border-box;
+}
+
+.sh-share-panel__title {
+  font-family: HelveticaNowText, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: #1f1f1f;
+}
+
+.sh-share-panel__close {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-family: HelveticaNowText, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  color: #7b7b7a;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.sh-share-panel__body {
+  position: relative !important;
+  padding: 8px 14px 4px !important;
+  box-sizing: border-box !important;
+}
+
+.sh-share-panel__row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sh-share-panel__label {
+  display: block;
+  margin: 12px 0 6px;
+  font: 11px HelveticaNowText, Helvetica, Arial, sans-serif;
+  color: #666;
+}
+
+.sh-share-panel__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: 12px/1.35 HelveticaNowText, Helvetica, Arial, sans-serif;
+  padding: 7px 9px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+}
+
+.sh-share-panel__copy {
+  flex: 0 0 auto;
+  font: 12px HelveticaNowText, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+
+.sh-share-panel__copy.is-copied {
+  background: #3d6b4f;
+}
+
+.sh-share-panel__copied {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #3d6b4f;
+}
+
+.sh-share-panel__note {
+  margin: 10px 0 0;
+  font: 11px/1.45 HelveticaNowText, Helvetica, Arial, sans-serif;
+  color: #666;
+}
+
+body:not(.sh-project-open) .projectTopNav__shareCol,
+body.sh-project-panel-open .projectTopNav__shareCol {
   visibility: hidden !important;
   pointer-events: none !important;
 }
