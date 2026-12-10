@@ -2285,3 +2285,56 @@ html body #homepage .homeHeader .headerContent h1 .shName {
     font-size: 12px;
   }
 }
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__contactList {
+  display: contents !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__contactList a[href^="mailto:"] {
+  order: 1;
+  margin-top: 56px;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__toggle {
+  order: 2;
+  margin-top: 0 !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .subNav--about .menuAbout {
+  align-items: center !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__contactList a[href*="instagram"] {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  line-height: 0;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__ig {
+  display: block;
+  width: 17.5px;
+  height: 17.5px;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__igLabel {
+  display: none;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__reveal {
+  order: 4;
+  align-self: stretch;
+  width: 100%;
+}
+
+.subNav--about h5,
+.subNav--about .menuAbout__contactList a,
+.subNav--about .menuAbout__contactList a:hover {
+  text-transform: lowercase !important;
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 18px;
+}
