@@ -342,7 +342,12 @@
 @media (max-width: 960px) {
   .menu.menu--isExpanded.menu--isAboutVisible .subNav--about {
     min-height: 468px !important;
-    padding: 8px 10px 10px !important;
+    padding: 10px !important;
+  }
+
+  .subNav--about h5,
+  .menuAbout__contactList a {
+    letter-spacing: 0;
   }
 }
 
@@ -1036,9 +1041,11 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
   display: block !important;
 }
 
-.view-switch .indexToggle__button[data-view="full-view"] svg {
-  height: 12px !important;
+.view-switch .indexToggle__button[data-view="full-view"] svg,
+.view-switch .indexToggle__button[data-view="grid-view"] svg {
+  height: 13px !important;
   width: auto !important;
+  color: #7b7b7a;
 }
 
 .view-switch .indexToggle__button::before {
@@ -1048,12 +1055,21 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
 
 .view-switch[data-active-view="full-view"] [data-view="grid-view"] svg *,
 .view-switch[data-active-view="grid-view"] [data-view="full-view"] svg * {
-  opacity: 0.4 !important;
+  opacity: 1 !important;
 }
 
 .view-switch[data-active-view="full-view"] [data-view="full-view"] svg *,
 .view-switch[data-active-view="grid-view"] [data-view="grid-view"] svg * {
   opacity: 1 !important;
+}
+
+.view-switch .indexToggle__button svg,
+.view-switch .indexToggle__button svg * {
+  opacity: 1 !important;
+  stroke: #7b7b7a !important;
+  stroke-width: 1px !important;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: crispEdges;
 }
 
 .homepageView--grid-view {
@@ -1070,13 +1086,39 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
 
 @media (max-width: 719px) {
   :root {
-    --sh-gutter: 2.5vw;
-    --sh-band: 3.5vh;
-    --sh-header-band: 3.5vh;
+    --sh-gutter: 10px;
+    --sh-band: 36px;
+    --sh-header-band: 36px;
+  }
+
+  .indexToggle.view-switch {
+    z-index: var(--sh-z-burger) !important;
+  }
+
+  .menu__button,
+  body.sh-menu-open .menu__button {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 44px !important;
+    height: 100% !important;
+    padding: 0 !important;
+    align-items: center !important;
+    align-self: center !important;
+  }
+
+  .menu__button .menu__buttonBar {
+    width: 18px !important;
   }
 
   .menu.menu--isExpanded {
-    top: calc(var(--sh-header-band) + 8px) !important;
+    top: auto !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--sh-band) + 8px) !important;
+    right: var(--sh-gutter) !important;
+    left: auto !important;
+    transform-origin: bottom right !important;
     width: min(360px, calc(100vw - (2 * var(--sh-gutter)))) !important;
   }
 
@@ -1111,11 +1153,10 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
   }
 
   .homeHeader .headerContent h2 {
-    white-space: normal !important;
-    overflow: hidden !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
     line-height: 1.08 !important;
   }
   html,
@@ -2212,6 +2253,7 @@ html body #homepage .homeHeader .headerContent h1 .shName {
   html body .shHeader--mobile h1 .shName,
   html body #homepage .homeHeader .headerContent h1,
   html body #homepage .homeHeader .headerContent h2 {
+    font-size: 11px !important;
     letter-spacing: 0.08em !important;
   }
 }
@@ -2224,4 +2266,22 @@ html body #homepage .homeHeader .headerContent h1 .shName {
 
 .subNavPages__groupItem {
   font-size: 1rem;
+}
+
+@media (max-width: 960px) {
+  .topMenu__item,
+  .subNav__menuItem,
+  .subNavPages__groupItem,
+  .subNavPages__groupItem span,
+  .subNavCollaborators__groupItem,
+  .subNav__group--notes.subNav__group li,
+  .subNav--about p,
+  .subNav--about h5,
+  .subNav--about .menuAbout__contactList a,
+  .menuAbout__input,
+  .menuAbout__send,
+  .menuAboutBack,
+  .menuPanelClose {
+    font-size: 12px;
+  }
 }

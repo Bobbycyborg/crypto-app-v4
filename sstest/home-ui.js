@@ -41,10 +41,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function parkBurgerInHeader() {
-    const slot = burgerSlot();
-    if (menuBtn && slot) {
-      slot.appendChild(menuBtn);
+    if (!menuBtn) return;
+    if (window.matchMedia('(max-width: 719px)').matches) {
+      const bar = document.getElementById('shViewSwitch');
+      if (bar && menuBtn.parentElement !== bar) bar.appendChild(menuBtn);
+      return;
     }
+    const slot = burgerSlot();
+    if (slot && menuBtn.parentElement !== slot) slot.appendChild(menuBtn);
   }
 
   function syncMenuOpen() {
@@ -188,6 +192,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   parkBurgerInHeader();
+  window.matchMedia('(max-width: 719px)').addEventListener('change', parkBurgerInHeader);
 
   fullViewBtn &&
     fullViewBtn.addEventListener('click', (e) => {
