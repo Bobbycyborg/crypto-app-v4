@@ -2254,7 +2254,7 @@ html body #homepage .homeHeader .headerContent h1 .shName {
   html body #homepage .homeHeader .headerContent h1,
   html body #homepage .homeHeader .headerContent h2 {
     font-size: 11px !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.6em !important;
   }
 }
 
