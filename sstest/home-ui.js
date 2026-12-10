@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const MENU_TITLES = {
-    projects: 'Selected Work',
+    projects: 'Projects',
     tierra: 'Tierra Adentro',
     archive: 'Archive',
   };
