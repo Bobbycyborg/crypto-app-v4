@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-  <title>Stephen Howse</title>
+  <title>Stephen Howse — Performance, documentary and portrait photographer</title>
+  <meta name="description" content="Stephen Howse is a British performance, documentary and portrait photographer. Selected projects, field notes and contact.">
+  <link rel="canonical" href="SITE_URL">
   <link rel="stylesheet" href="assets/sb-main.css?v=sh1">
-  <link rel="stylesheet" href="steve-overrides.css?v=share-hover5">
+  <link rel="stylesheet" href="steve-overrides.css?v=contact1">
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/HelveticaNowText-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/HelveticaNowText-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://www.sarah-bassett.com/assets/fonts/Caslon540LTStd-Roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -801,13 +803,32 @@ Stephen began assisting theatre photographers before moving into editorial and c
 
 He has worked with theatres, newspapers, galleries and NGOs. Prints are available on request. Assignments and collaborations are welcome.</p>
       <div class="menuAbout">
-        <h5>Get in touch</h5>
+        <h5 class="menuAbout__toggle" role="button" tabindex="0" aria-expanded="false">Get in touch</h5>
         <div class="menuAbout__contactList">
           
           <a class="menuAbout__contactItem" href="mailto:hello@stephenhowse.com" target="_blank" rel="noopener">hello@stephenhowse.com</a>
           
           <a class="menuAbout__contactItem" href="https://www.instagram.com/stevestills/" target="_blank" rel="noopener">Instagram</a>
           
+        </div>
+        <div class="menuAbout__reveal">
+          <form class="menuAbout__form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="New message from Stephen Howse website">
+            <div class="menuAbout__hp">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="menuAbout__stage">
+              <div class="menuAbout__fields">
+                <input class="menuAbout__input menuAbout__anim" type="text" name="name" required placeholder="Name" aria-label="Name" autocomplete="name">
+                <input class="menuAbout__input menuAbout__anim" type="email" name="email" required placeholder="Email" aria-label="Email" autocomplete="email">
+                <textarea class="menuAbout__input menuAbout__anim" name="message" required rows="4" placeholder="Message" aria-label="Message"></textarea>
+                <button class="menuAbout__send menuAbout__anim" type="submit">Send</button>
+                <p class="menuAbout__error" role="alert" hidden>Something went wrong — please try again.</p>
+              </div>
+              <p class="menuAbout__thanks" role="status" aria-live="polite" aria-hidden="true">Thanks — message sent.</p>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -1009,6 +1030,7 @@ Documentary study on the Kent coast.</p>
 <script src="home-catalog.js?v=sanity6"></script>
 <script src="home-fade.js?v=hero-focus1"></script>
 <script src="home-ui.js?v=menu-hide4"></script>
-<script src="home-project.js?v=share-hover5"></script>
+<script src="contact-form.js?v=contact1"></script>
+<script src="home-project.js?v=cleanup1"></script>
 </body>
 </html>

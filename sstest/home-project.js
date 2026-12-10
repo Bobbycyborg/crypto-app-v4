@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const manifestCache = {};
-  const OVERVIEW_DIR = 'overview/';
 
   function isRemote(file) {
     return typeof file === 'string' && /^https?:\/\//.test(file);
@@ -53,20 +52,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     return (window.shImgTag && window.shImgTag(url, kind, { eager })) || '';
   }
 
+  /** Images come from Sanity; only Occam's Razor text pages are bundled locally. */
   function gallerySrc(projectId, file) {
     if (isRemote(file)) return file;
-    if (window.SH_SANITY_ONLY && !isBundledTextPage(projectId, file)) {
-      throw new Error(`Local img blocked: ${projectId}/${file}`);
-    }
-    return `img/${projectId}/${file}`;
+    if (isBundledTextPage(projectId, file)) return `img/${projectId}/${file}`;
+    throw new Error(`Non-Sanity image: ${projectId}/${file}`);
   }
 
-  function overviewSrc(projectId, file) {
-    if (isRemote(file)) return file;
-    if (isBundledTextPage(projectId, file)) return `img/${projectId}/${file}`;
-    if (window.SH_SANITY_ONLY) throw new Error(`Local overview blocked: ${projectId}/${file}`);
-    return `img/${projectId}/${OVERVIEW_DIR}${file}`;
-  }
+  const overviewSrc = gallerySrc;
 
   function refreshAssets() {
     assets = [...scroller.querySelectorAll('.asset')];
@@ -167,24 +160,60 @@ document.addEventListener('DOMContentLoaded', async () => {
     return url.href;
   }
 
+  const HOME_TITLE = 'Stephen Howse — Performance, documentary and portrait photographer';
+  const HOME_DESCRIPTION = 'Stephen Howse is a British performance, documentary and portrait photographer. Selected projects, field notes and contact.';
+
+  function descriptionMeta() {
+    return document.querySelector('meta[name="description"]');
+  }
+
+  function projectDescription(manifest) {
+    const title = manifest?.title || '';
+    const raw = manifest?.text ? String(manifest.text).replace(/\s+/g, ' ').trim() : '';
+    if (!raw) return `${title}, a project by photographer Stephen Howse.`;
+    if (raw.length <= 155) return raw;
+    const cut = raw.slice(0, 155);
+    const space = cut.lastIndexOf(' ');
+    return (space > 0 ? cut.slice(0, space) : cut).trim();
+  }
+
+  function setProjectPageMeta() {
+    const pid = project.dataset.shProject;
+    const manifest = (pid && (manifestCache[pid] || window.SH_PROJECT_MANIFESTS?.[pid])) || {};
+    const title = manifest.title || '';
+    document.title = `${title} — Stephen Howse`;
+    const meta = descriptionMeta();
+    if (meta) meta.setAttribute('content', projectDescription(manifest));
+  }
+
+  function restoreHomePageMeta() {
+    document.title = HOME_TITLE;
+    const meta = descriptionMeta();
+    if (meta) meta.setAttribute('content', HOME_DESCRIPTION);
+  }
+
   function syncShareUrl() {
     if (!document.body.classList.contains('sh-project-open') || !isGalleryView()) return;
     const pid = project.dataset.shProject;
     if (!pid || !assets.length) return;
+    setProjectPageMeta();
     if (location.protocol === 'file:') return;
     const url = new URL(window.location.href);
     url.searchParams.set('project', pid);
     url.searchParams.set('photo', String(currentIndex() + 1));
     history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    setProjectPageMeta();
   }
 
   function clearShareUrl() {
+    restoreHomePageMeta();
     if (location.protocol === 'file:') return;
     const url = new URL(window.location.href);
     url.searchParams.delete('project');
     url.searchParams.delete('photo');
     const q = url.searchParams.toString();
     history.replaceState(null, '', `${url.pathname}${q ? `?${q}` : ''}${url.hash}`);
+    restoreHomePageMeta();
   }
 
   const shareCluster = document.getElementById('shShareCluster');
@@ -285,9 +314,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!src) return src;
     if (isRemote(src)) return src;
     if (src.includes('/text/Text-')) return src;
-    if (window.SH_SANITY_ONLY) throw new Error(`Local tray src blocked: ${src}`);
-    if (src.includes('/overview/')) return src;
-    return src.replace(/^(img\/[^/]+\/)(?!overview\/)/, '$1overview/');
+    throw new Error(`Non-Sanity tray image: ${src}`);
   }
 
   const trayRatios = [];
