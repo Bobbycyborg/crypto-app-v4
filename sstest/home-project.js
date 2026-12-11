@@ -915,15 +915,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function closeProject() {
+    if (project.classList.contains('sh-project-closing')) return;
     closeShareEmailPanel();
     document.body.classList.remove('sh-project-open');
     project.classList.remove('sh-project-is-open');
-    document.documentElement.setAttribute('type', 'homepage');
-    document.documentElement.setAttribute('location', 'index');
-    project.hidden = true;
-    if (galleryTray) galleryTray.hidden = true;
-    setPanel('gallery');
-    clearShareUrl();
+    project.classList.add('sh-project-closing');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      project.classList.remove('sh-project-closing');
+      document.documentElement.setAttribute('type', 'homepage');
+      document.documentElement.setAttribute('location', 'index');
+      project.hidden = true;
+      if (galleryTray) galleryTray.hidden = true;
+      setPanel('gallery');
+      clearShareUrl();
+    }
+    function onEnd(e) {
+      if (e.target !== project || e.propertyName !== 'opacity') return;
+      project.removeEventListener('transitionend', onEnd);
+      finish();
+    }
+    project.addEventListener('transitionend', onEnd);
+    setTimeout(finish, 560);
   }
 
   window.shOpenProject = openProject;

@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const open = menu && menu.classList.contains('menu--isExpanded');
     const about = !!(open && menu.classList.contains('menu--isAboutVisible'));
     document.body.classList.toggle('sh-menu-open', !!open);
+    document.body.classList.toggle('sh-menu-blur', !!open);
     document.body.classList.toggle('sh-menu-about', about);
     document.body.classList.remove('sh-menu-notes');
     if (menu) {
@@ -70,6 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!menu.classList.contains('menu--isExpanded') || menu.classList.contains('menu--isClosing')) return;
 
     menu.classList.add('menu--isClosing');
+    document.body.classList.remove('sh-menu-blur');
     const px = `${menu.getBoundingClientRect().width}px`;
     menu.style.setProperty('width', px, 'important');
     menu.style.setProperty('max-width', px, 'important');
@@ -120,16 +122,95 @@ document.addEventListener('DOMContentLoaded', async () => {
   function showSubNavPanel(loc) {
     if (!menu) return;
     if (loc === 'info') {
+      resetAboutBits();
       menu.dataset.subMenuLocation = 'info';
       menu.classList.add('menu--isAboutVisible');
       setCol1Active('info');
-    } else {
-      menu.classList.remove('menu--isAboutVisible');
+      syncMenuOpen();
+      return;
+    }
+    if (menu.classList.contains('menu--isAboutVisible')) {
+      leaveAbout(loc);
+      return;
+    }
+    menu.classList.remove('menu--isAboutVisible');
+    menu.dataset.subMenuLocation = loc;
+    setCol1Active(loc);
+    setMenuTitle(loc);
+    syncMenuOpen();
+  }
+
+  function aboutBits() {
+    const about = menu.querySelector('.subNav--about');
+    if (!about) return [];
+    const bits = [];
+    const p = about.querySelector(':scope > p');
+    if (p) bits.push(p);
+    ['a[href^="mailto:"]', '.menuAbout__toggle', 'a[href*="instagram"]'].forEach((sel) => {
+      const el = about.querySelector(sel);
+      if (el) bits.push(el);
+    });
+    if (about.querySelector('.menuAbout.is-open')) {
+      about.querySelectorAll('.menuAbout__input, .menuAbout__send').forEach((el) => bits.push(el));
+    }
+    return bits;
+  }
+
+  function resetAboutBits() {
+    aboutBits().forEach((el) => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.opacity = '';
+    });
+  }
+
+  function leaveAbout(loc) {
+    if (menu.classList.contains('menu--about-leave')) return;
+    menu.classList.add('menu--about-leave');
+    const ease = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
+    const bits = aboutBits();
+    bits.forEach((el, i) => {
+      el.style.transition = `transform 500ms ${ease} ${i * 100}ms, opacity 500ms ${ease} ${i * 100}ms`;
+    });
+    requestAnimationFrame(() => {
+      bits.forEach((el) => {
+        el.style.transform = 'translateX(640px)';
+        el.style.opacity = '0';
+      });
+    });
+    const gone = Math.max(0, bits.length - 1) * 100 + 500;
+    window.setTimeout(() => {
+      const w = menu.getBoundingClientRect().width;
+      const h = menu.getBoundingClientRect().height;
+      menu.style.setProperty('width', w + 'px', 'important');
+      menu.style.setProperty('height', h + 'px', 'important');
+      menu.style.setProperty('overflow', 'hidden', 'important');
+      menu.classList.remove('menu--isAboutVisible', 'menu--about-leave');
       menu.dataset.subMenuLocation = loc;
       setCol1Active(loc);
       setMenuTitle(loc);
-    }
-    syncMenuOpen();
+      fitMainMenu();
+      menu.style.removeProperty('width');
+      const targetW = menu.getBoundingClientRect().width;
+      menu.style.setProperty('width', w + 'px', 'important');
+      const targetH = menu.scrollHeight;
+      menu.style.setProperty('transition', `height 500ms ${ease}`, 'important');
+      requestAnimationFrame(() => {
+        menu.style.setProperty('height', targetH + 'px', 'important');
+      });
+      window.setTimeout(() => {
+        menu.style.setProperty('transition', `width 500ms ${ease}`, 'important');
+        menu.style.setProperty('width', targetW + 'px', 'important');
+        window.setTimeout(() => {
+          menu.style.removeProperty('width');
+          menu.style.removeProperty('height');
+          menu.style.removeProperty('overflow');
+          menu.style.removeProperty('transition');
+          resetAboutBits();
+          syncMenuOpen();
+        }, 500);
+      }, 500);
+    }, gone);
   }
 
   function menuListItem(title, projectId, muted) {
@@ -225,6 +306,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       buildMenuLists();
     }
     syncMenuOpen();
+    if (menu.classList.contains('menu--isExpanded') && !menu.classList.contains('menu--isAboutVisible')) fitMainMenu();
+  }
+
+  function fitMainMenu() {
+    if (!menu || !menu.classList.contains('menu--isExpanded') || menu.classList.contains('menu--isAboutVisible')) return;
+    const main = menu.querySelector('.subNav--mainMenu');
+    if (!main) return;
+    const w = Math.ceil(main.getBoundingClientRect().width);
+    if (w > 40) menu.style.setProperty('--sh-menu-w', w + 'px');
   }
 
   document.addEventListener('click', (e) => {

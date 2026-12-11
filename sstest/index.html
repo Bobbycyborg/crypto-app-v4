@@ -9,7 +9,8 @@
   <link rel="preload" href="fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/main.css?v=clean1">
-  <link rel="stylesheet" href="steve-overrides.css?v=about1">
+  <link rel="stylesheet" href="steve-overrides.css?v=out8">
+  <link rel="stylesheet" href="menu-new.css?v=dim15">
 </head>
 <body>
 <nav class="menu">
@@ -171,7 +172,7 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
               </div>
               <div class="shHeader--mobile">
                 <h1>Stephen Howse</h1>
-                <h2>performance, documentary & portrait photography</h2>
+                <h2>Performance, documentary and portrait photographer</h2>
               </div>
             </div>
             <div class="homeHeader__burger" aria-hidden="true"></div>
@@ -208,7 +209,7 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
           </div>
           <div class="shHeader--mobile">
             <h1>Stephen Howse</h1>
-            <h2>performance, documentary & portrait photography</h2>
+            <h2>Performance, documentary and portrait photographer</h2>
           </div>
         </div>
         <div class="homeHeader__burger" aria-hidden="true"></div>
@@ -217,6 +218,7 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
       <div class="gridViewProject__grid" id="homeGridGrid"></div>
     </main>
   <div class="indexToggle view-switch" id="shViewSwitch" data-active-view="full-view">
+    <span class="sh-view-slot">
     <a aria-label="List" class="indexToggle__button" data-view="full-view" href="#">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="1.25 2.25 21.5 19.5" fill="none" stroke="#7b7b7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gallery-horizontal-end preview-icon"><path d="M2 7v10"/><path d="M6 5v14"/><rect width="12" height="18" x="10" y="3" rx="2"/></svg>
     </a>
@@ -230,6 +232,7 @@ He has worked with theatres, newspapers, galleries and NGOs. Prints are availabl
         <rect x="14.5" y="7.5" width="4" height="4" rx=".5"/>
       </svg>
     </a>
+    </span>
   </div>
   </section>
 
@@ -339,14 +342,56 @@ Documentary study on the Kent coast.</p>
     <p class="sh-share-panel__note">Copy the link, then paste it in your own email or chat.</p>
   </div>
 </div>
+<div id="shNewMenu" hidden>
+  <div class="shNewMenu__wash"></div>
+  <div class="shNewMenu__stack">
+    <div class="shNewMenu__row" data-row="projects"><button type="button" class="shNewMenu__item" data-open="projects">Projects</button></div>
+    <div class="shNewMenu__panel" data-panel="projects"><div class="shNewMenu__clip"><div class="shNewMenu__rise">
+      <button type="button" class="shNewMenu__item" data-project="charreada-maptia-2015">Charreada Maptia</button>
+      <button type="button" class="shNewMenu__item" data-project="dungeness">Dungeness</button>
+      <button type="button" class="shNewMenu__item" data-project="charro-pre-23">Charro</button>
+      <button type="button" class="shNewMenu__item" data-project="arturo-y-alejandro">Arturo Y Alejandro</button>
+      <button type="button" class="shNewMenu__item" data-project="occams-razor">Occam's Razor</button>
+      <button type="button" class="shNewMenu__item" data-project="misc">Misc</button>
+    </div></div></div>
+    <div class="shNewMenu__row" data-row="tierra"><button type="button" class="shNewMenu__item" data-open="tierra">Tierra Adentro</button></div>
+    <div class="shNewMenu__row" data-row="about"><button type="button" class="shNewMenu__item" data-open="about">About</button></div>
+    <div class="shNewMenu__panel shNewMenu__panel--about" data-panel="about"><div class="shNewMenu__clip"><div class="shNewMenu__rise">
+      <p class="shNewMenu__copy">Stephen Howse is a British photographer working across performance, documentary and portrait. He is based on the south coast and travels for commissions, festivals and long form stories. The work is quiet and patient: arrive early, stay late, and let people forget the camera is there.
+
+Stephen began assisting theatre photographers before moving into editorial and charity campaigns. His pictures favour available light, close distance and honesty over styling. Recent work includes lifeboat crews, backstage rehearsal rooms, touring musicians and portraits of people who would rather be doing something else than sitting for a photograph.
+
+He has worked with theatres, newspapers, galleries and NGOs. Prints are available on request. Assignments and collaborations are welcome.</p>
+      <div class="shNewMenu__foot">
+        <a class="shNewMenu__email" href="mailto:hello@stephenhowse.com">hello@stephenhowse.com</a>
+        <button type="button" class="shNewMenu__touch" data-open="contact">Get in touch</button>
+      </div>
+      <div class="shNewMenu__panel shNewMenu__panel--form" data-panel="contact"><div class="shNewMenu__clip"><div class="shNewMenu__rise">
+        <form class="shNewMenu__form">
+          <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name">
+          <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email">
+          <div class="shNewMenu__msg">
+            <textarea name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
+            <button class="shNewMenu__send" type="button" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button>
+          </div>
+        </form>
+      </div></div></div>
+      <a class="shNewMenu__ig" href="https://www.instagram.com/stevestills/" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+    </div></div></div>
+    <div class="shNewMenu__row" data-row="archive"><button type="button" class="shNewMenu__item" data-open="archive">Archive</button></div>
+    <button type="button" class="shNewMenu__x" aria-label="Close menu"></button>
+  </div>
+</div>
 <div id="page-overlay"></div>
 <script src="image-delivery.js?v=sanity6"></script>
 <script src="projects-manifest.js?v=sanity6"></script>
 <script src="sanity-projects.js?v=hero-focus5"></script>
 <script src="home-catalog.js?v=sanity6"></script>
 <script src="home-fade.js?v=hero-focus1"></script>
-<script src="home-ui.js?v=menu-hide4"></script>
+<script src="home-ui.js?v=menufit1"></script>
+<script src="menu-new.js?v=toproj1"></script>
 <script src="contact-form.js?v=contact1"></script>
-<script src="home-project.js?v=cleanup1"></script>
+<script src="home-project.js?v=fadeout1"></script>
+<script src="view-motion.js?v=arrive3"></script>
 </body>
 </html>

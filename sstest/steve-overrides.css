@@ -19,6 +19,15 @@
   --sh-z-header: 110;
   --sh-z-menu: 10000;
   --sh-z-burger: 10001;
+  --sh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sh-move: 520ms;
+  --sh-wait: 250ms;
+  --sh-back-wait: 300ms;
+  --sh-out-fade: 400ms;
+  --sh-out-move: 500ms;
+  --sh-from: 30px;
+  --sh-away: -30px;
+  --sh-step: 0.1s;
 }
 
 @supports (height: 1dvh) {
@@ -95,7 +104,7 @@
   transform: none !important;
   transform-origin: top right !important;
   isolation: isolate !important;
-  width: min(640px, calc(100vw - (2 * var(--sh-gutter)))) !important;
+  width: min(var(--sh-menu-w, 640px), calc(100vw - (2 * var(--sh-gutter)))) !important;
   max-width: calc(100vw - (2 * var(--sh-gutter))) !important;
   box-sizing: border-box !important;
   transition:
@@ -138,10 +147,10 @@
   left: auto !important;
   transform: none !important;
   display: grid !important;
-  grid-template-columns: minmax(168px, 38%) 1fr !important;
+  grid-template-columns: max-content max-content !important;
   gap: 10px !important;
-  width: 100% !important;
-  max-width: 640px !important;
+  width: max-content !important;
+  max-width: none !important;
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible {
@@ -203,6 +212,23 @@
 
 .subNav__menuItem {
   white-space: nowrap !important;
+  padding-right: 10px !important;
+}
+
+.subNav__menu {
+  padding-right: 30px !important;
+}
+
+.subNav__menu:after {
+  width: calc(100% - 40px) !important;
+}
+
+.subNavPages__groupItem {
+  padding-right: 40px !important;
+}
+
+.subNavPages__groupItemActive {
+  width: calc(100% - 30px) !important;
 }
 
 .subNavPages__groupItem,
@@ -234,6 +260,10 @@
 
 .menuAboutBack:hover {
   color: #000;
+}
+
+.menu.menu--about-leave .subNav--about {
+  overflow: hidden !important;
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible .menuAboutBack {
@@ -410,8 +440,6 @@ body.sh-menu-open #page-overlay {
   height: 100% !important;
   background: rgba(255, 255, 255, 0.12) !important;
   opacity: 1 !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
-  backdrop-filter: blur(14px) saturate(1.15) !important;
   pointer-events: auto !important;
   z-index: var(--sh-z-overlay) !important;
 }
@@ -1010,11 +1038,11 @@ body #homepage .featureProject--FullViewport {
   opacity: 1 !important;
 }
 
-body[data-home-view="grid-view"] .homepageView--list-view {
+body.sh-show-grid .homepageView--list-view {
   display: none !important;
 }
 
-body[data-home-view="grid-view"] .homepageView--grid-view {
+body.sh-show-grid .homepageView--grid-view {
   display: flex !important;
 }
 
@@ -1119,7 +1147,7 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
     right: var(--sh-gutter) !important;
     left: auto !important;
     transform-origin: bottom right !important;
-    width: min(360px, calc(100vw - (2 * var(--sh-gutter)))) !important;
+    width: min(var(--sh-menu-w, 360px), calc(100vw - (2 * var(--sh-gutter)))) !important;
   }
 
   .menu.menu--isExpanded.menu--isAboutVisible {
@@ -1270,7 +1298,7 @@ body[data-home-view="grid-view"] .homepageView--grid-view {
 }
 
 /* Project — Dungeness gallery on same page */
-body.sh-project-open #homepage {
+body.sh-project-open:not(.sh-grid-out) #homepage {
   visibility: hidden !important;
   pointer-events: none !important;
 }
@@ -1529,7 +1557,9 @@ body.sh-project-panel-open .sh-share-panel {
   color: #666;
 }
 
-body:not(.sh-project-open) .projectTopNav__shareCol,
+body:not(.sh-project-open) .projectTopNav__shareCol {
+  pointer-events: none !important;
+}
 body.sh-project-panel-open .projectTopNav__shareCol {
   visibility: hidden !important;
   pointer-events: none !important;
@@ -1551,6 +1581,21 @@ body.sh-project-open #project,
   overflow: hidden !important;
   opacity: 1 !important;
   pointer-events: auto !important;
+}
+#project.sh-project-closing {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 150 !important;
+  background: #fff !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#project.sh-project-closing .projectTopNav__lead,
+#project.sh-project-closing .projectNavCloseButtonContainer {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 body.sh-project-open:not(.sh-menu-open) #page-overlay {
@@ -2337,4 +2382,163 @@ html body #homepage .homeHeader .headerContent h1 .shName {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 18px;
+}
+
+#shFadeLink .featureProject__assets {
+  filter: blur(0);
+  transition: opacity var(--sh-move) var(--sh-ease), filter 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+body.sh-menu-blur #shFadeLink .featureProject__assets,
+body.sh-new-menu-open #shFadeLink .featureProject__assets {
+  filter: blur(8px);
+  transition: opacity var(--sh-move) var(--sh-ease), filter 0.6s ease-out;
+}
+body.sh-ss-out #shFadeLink .featureProject__assets {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.homepageView--grid-view .gridViewProject a {
+  opacity: 0;
+  transform: translateY(var(--sh-from));
+  transition: opacity var(--sh-move) var(--sh-ease), transform var(--sh-move) var(--sh-ease), filter 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition-delay: calc(var(--i, 0) * 0.1s);
+}
+body.sh-grid-in .homepageView--grid-view .gridViewProject a {
+  opacity: 1;
+  transform: none;
+}
+body.sh-grid-out .homepageView--grid-view .gridViewProject a {
+  opacity: 0;
+  transform: translateY(var(--sh-away));
+  transition: opacity var(--sh-out-fade) var(--sh-ease), transform var(--sh-out-move) var(--sh-ease), filter 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+body.sh-grid-hold .homepageView--grid-view .gridViewProject a,
+body.sh-grid-from .homepageView--grid-view .gridViewProject a {
+  transition: none !important;
+}
+body.sh-grid-from .homepageView--grid-view .gridViewProject a {
+  opacity: 0 !important;
+  transform: translateY(var(--sh-from)) !important;
+}
+body.sh-menu-blur .homepageView--grid-view .gridViewProject a,
+body.sh-new-menu-open .homepageView--grid-view .gridViewProject a {
+  filter: blur(8px);
+  transition: opacity var(--sh-move) var(--sh-ease), transform var(--sh-move) var(--sh-ease), filter 0.6s ease-out;
+}
+
+.projectTopNav__lead,
+.projectNavCloseButtonContainer {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+body.sh-project-open .projectTopNav__lead,
+body.sh-project-open .projectNavCloseButtonContainer {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 720px) {
+  .projectTopNav {
+    padding-left: var(--sh-gutter) !important;
+    padding-right: var(--sh-gutter) !important;
+  }
+  .projectNavCloseButtonContainer,
+  .projectOverviewCloseButtonContainer,
+  .projectInfoCloseButtonContainer {
+    right: var(--sh-gutter) !important;
+    top: 0 !important;
+    height: var(--sh-header-band) !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .projectNavCloseButton {
+    padding: 0 !important;
+  }
+}
+
+@keyframes sh-rise {
+  from { opacity: 0; transform: translateY(var(--sh-from)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sh-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body:not(.sh-in) .homepageView--list-view .homeHeader {
+  overflow: visible !important;
+}
+body:not(.sh-arrive) .homepageView--list-view .homeHeader .headerContent,
+body:not(.sh-arrive) .menu__button {
+  opacity: 0;
+  transform: translateY(var(--sh-from));
+}
+body.sh-arrive .homepageView--list-view .homeHeader .headerContent {
+  animation: sh-rise var(--sh-move) var(--sh-ease) both;
+}
+body.sh-arrive .menu__button {
+  animation: sh-rise var(--sh-move) var(--sh-ease) var(--sh-step) both;
+}
+
+body:not(.sh-arrive) #shFadeStage .sh-frame,
+body:not(.sh-arrive) #shFadeStage .sh-frame.is-current {
+  opacity: 0 !important;
+  filter: blur(14px) !important;
+  transition: none !important;
+}
+body.sh-arrive:not(.sh-in) #shFadeStage .sh-frame.is-current {
+  opacity: 1 !important;
+  filter: blur(0) !important;
+  transition:
+    opacity 1s var(--sh-ease) calc(var(--sh-step) * 2),
+    filter 1s var(--sh-ease) calc(var(--sh-step) * 2) !important;
+}
+
+@media (min-width: 720px) {
+  body:not(.sh-arrive) #shViewSwitch .indexToggle__button {
+    opacity: 0;
+    transform: translateY(var(--sh-from));
+  }
+  body.sh-arrive #shViewSwitch .indexToggle__button {
+    animation: sh-rise var(--sh-move) var(--sh-ease) calc(var(--sh-step) * 3) both;
+  }
+}
+@media (max-width: 719px) {
+  body.sh-arrive:not(.sh-in) #shFadeStage .sh-frame.is-current {
+    transition:
+      opacity 1s var(--sh-ease) var(--sh-step),
+      filter 1s var(--sh-ease) var(--sh-step) !important;
+  }
+  body:not(.sh-arrive) #shViewSwitch > .indexToggle__button,
+  body:not(.sh-arrive) #shViewSwitch > .sh-view-slot,
+  body:not(.sh-arrive) #shViewSwitch > .menu__button {
+    opacity: 0;
+    transform: translateY(var(--sh-from));
+  }
+  body.sh-arrive #shViewSwitch > .indexToggle__button,
+  body.sh-arrive #shViewSwitch > .sh-view-slot,
+  body.sh-arrive #shViewSwitch > .menu__button {
+    animation: sh-rise var(--sh-move) var(--sh-ease) calc(var(--sh-step) * 2) both;
+  }
+}
+
+body.sh-in .homepageView--list-view .homeHeader .headerContent,
+body.sh-in .menu__button,
+body.sh-in #shFadeLink .featureProject__assets,
+body.sh-in #shViewSwitch .indexToggle__button,
+body.sh-in #shViewSwitch > .sh-view-slot {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sh-arrive .homepageView--list-view .homeHeader .headerContent,
+  body.sh-arrive .menu__button,
+  body.sh-arrive #shFadeLink .featureProject__assets,
+  body.sh-arrive #shViewSwitch .indexToggle__button,
+  body.sh-arrive #shViewSwitch > .sh-view-slot {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
 }
