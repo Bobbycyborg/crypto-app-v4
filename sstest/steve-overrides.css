@@ -49,6 +49,22 @@
   font-display: swap;
   font-family: Inter;
   font-style: normal;
+  font-weight: 500;
+  src: url(fonts/Inter-Medium.woff) format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/Inter-SemiBold.woff) format('woff');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: Inter;
+  font-style: normal;
   font-weight: 700;
   src: url(fonts/Inter-Bold.woff) format('woff');
 }
@@ -213,6 +229,20 @@
 .subNav__menuItem {
   white-space: nowrap !important;
   padding-right: 10px !important;
+  color: #6a6a6a !important;
+  font-weight: 600 !important;
+  transition: color var(--sh-move) var(--sh-ease) !important;
+}
+
+.subNav__menuItem.is-active {
+  color: #111 !important;
+  font-weight: 700 !important;
+}
+
+.subNav__menu:after,
+.subNav__menuItem:after,
+.subNavPages__groupItemActive {
+  display: none !important;
 }
 
 .subNav__menu {
@@ -229,6 +259,86 @@
 
 .subNavPages__groupItemActive {
   width: calc(100% - 30px) !important;
+}
+
+@keyframes sh-menu-x-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 720px) {
+  .menu.menu--isExpanded .pagesMenu__wrapper,
+  .menu.menu--isExpanded .notesMenu__wrapper {
+    display: none !important;
+  }
+
+  .menu.menu--isExpanded:not(.menu--isAboutVisible) .topMenu {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    flex-basis: 0 !important;
+    overflow: visible !important;
+    z-index: 8 !important;
+  }
+
+  .menu.menu--isExpanded:not(.menu--isAboutVisible) .menuPanelClose {
+    top: 0 !important;
+    left: auto !important;
+    right: 10px !important;
+    z-index: 8 !important;
+    width: 0.7275em !important;
+    height: 28px !important;
+    font-size: 1rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .menu.menu--isExpanded:not(.menu--isAboutVisible) .menuPanelClose svg {
+    width: 0.7275em !important;
+    height: 0.7275em !important;
+    display: block !important;
+  }
+
+  .menu.menu--isExpanded:not(.menu--isAboutVisible):not(.menu--isClosing) .menuPanelClose {
+    animation: sh-menu-x-in var(--menu-transition-duration, 500ms) cubic-bezier(0.645, 0.045, 0.355, 1) var(--menu-transition-duration, 500ms) both !important;
+  }
+
+  .menu.menu--isExpanded.menu--isClosing:not(.menu--isAboutVisible) .menuPanelClose {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: translateX(24px) !important;
+    transition: opacity 200ms cubic-bezier(0.645, 0.045, 0.355, 1), transform 200ms cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+  }
+
+  .subNav__menu {
+    padding-right: 60px !important;
+  }
+
+  .subNav__menu:after {
+    width: calc(100% - 70px) !important;
+  }
+
+  .subNav__container {
+    padding-right: 70px !important;
+  }
+
+  .subNavPages__groupItem {
+    width: max-content !important;
+    max-width: 100% !important;
+    padding-right: 0 !important;
+  }
+
+  .subNavPages__groupItemActive {
+    width: calc(100% - 60px) !important;
+  }
 }
 
 .subNavPages__groupItem,
@@ -264,6 +374,67 @@
 
 .menu.menu--about-leave .subNav--about {
   overflow: hidden !important;
+}
+
+.menu.menu--about-return .shMenuStage__track,
+.menu.menu--about-leave .shMenuStage__track {
+  transition: none !important;
+}
+
+.menu.menu--isExpanded.menu--about-return .topMenu {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  flex-basis: 0 !important;
+  overflow: visible !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible.menu--about-return .shMenuStage__track {
+  transform: none !important;
+}
+
+.menu.menu--isExpanded.menu--about-return .shMenuStage__track > .subNav--about {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 50% !important;
+  height: auto !important;
+  max-height: none !important;
+  visibility: visible !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.menu.menu--about-return .subNav--mainMenu {
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+.menu.menu--about-return .subNav__group--projects,
+.menu.menu--about-return .subNav__group--tierra,
+.menu.menu--about-return .subNav__group--archive {
+  transition: none !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible.menu--about-return .menuPanelClose {
+  display: flex !important;
+  animation: none !important;
+  top: 0 !important;
+  left: auto !important;
+  right: 10px !important;
+  width: 0.7275em !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1rem !important;
+}
+
+.menu.menu--x-settled:not(.menu--isAboutVisible) .menuPanelClose {
+  animation: none !important;
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible .menuAboutBack {
@@ -382,22 +553,28 @@
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible .subNav--mainMenu .subNav__container {
-  visibility: hidden !important;
   pointer-events: none !important;
 }
 
 .menu.menu--isExpanded .subNav__group--projects,
 .menu.menu--isExpanded .subNav__group--tierra,
 .menu.menu--isExpanded .subNav__group--archive {
-  display: none !important;
+  display: flex !important;
+  position: absolute !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--sh-out-fade) var(--sh-ease), visibility 0s linear var(--sh-out-fade);
 }
 
 .menu.menu--isExpanded[data-sub-menu-location="projects"] .subNav__group--projects,
 .menu.menu--isExpanded[data-sub-menu-location="tierra"] .subNav__group--tierra,
 .menu.menu--isExpanded[data-sub-menu-location="archive"] .subNav__group--archive {
-  display: flex !important;
-  visibility: visible !important;
   position: relative !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--sh-move) var(--sh-ease), visibility 0s linear 0s;
 }
 
 .subNavPages__groupItem--muted {
@@ -407,7 +584,9 @@
 
 .menu.menu--isExpanded.menu--isAboutVisible .subNav--about p {
   margin: 0 !important;
-  white-space: pre-line !important;
+}
+.menu.menu--isExpanded.menu--isAboutVisible .subNav--about p + p {
+  margin-top: 1em !important;
 }
 
 .menu.menu--isExpanded.menu--isAboutVisible .subNav--about .menuAbout {
@@ -2327,7 +2506,7 @@ html body #homepage .homeHeader .headerContent h1 .shName {
   .menuAbout__send,
   .menuAboutBack,
   .menuPanelClose {
-    font-size: 12px;
+    font-size: 12px !important;
   }
 }
 
