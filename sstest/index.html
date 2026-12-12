@@ -10,7 +10,7 @@
   <link rel="preload" href="fonts/Inter-SemiBold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/main.css?v=clean1">
-  <link rel="stylesheet" href="steve-overrides.css?v=aboutout4">
+  <link rel="stylesheet" href="steve-overrides.css?v=xweight2">
   <link rel="stylesheet" href="menu-new.css?v=dim15">
 </head>
 <body>
@@ -23,7 +23,7 @@
 
   <div class="topMenu">
     <button type="button" class="menuAboutBack" aria-label="Back to menu"><span aria-hidden="true">‹</span></button>
-    <button type="button" class="menuPanelClose" aria-label="Close menu"><svg class="projectNav__closeIcon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 6 1 0 .292893.707107 6.29289 6.70711 0 13l.707107.7071L7 7.41421l5.8504 5.85039.7071-.7071-5.85039-5.85039 5.55749-5.55753-.7071-.707109L7 6Z" fill="#bcbcbc"/></svg></button>
+    <button type="button" class="menuPanelClose" aria-label="Close menu"><svg class="projectNav__closeIcon" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 3 L11 11 M11 3 L3 11" stroke="#7b7b7a" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     <div class="pagesMenu__wrapper">
       <div class="shTopMenuStage">
         <div class="shTopMenuStage__track" id="shTopMenuTitleTrack">
@@ -144,8 +144,10 @@
               <div class="menuAbout__fields">
                 <input class="menuAbout__input menuAbout__anim" type="text" name="name" required placeholder="Name" aria-label="Name" autocomplete="name">
                 <input class="menuAbout__input menuAbout__anim" type="email" name="email" required placeholder="Email" aria-label="Email" autocomplete="email">
-                <textarea class="menuAbout__input menuAbout__anim" name="message" required rows="4" placeholder="Message" aria-label="Message"></textarea>
-                <button class="menuAbout__send menuAbout__anim" type="submit">Send</button>
+                <div class="menuAbout__msg menuAbout__anim">
+                  <textarea class="menuAbout__input" name="message" required rows="4" placeholder="Message" aria-label="Message"></textarea>
+                  <button class="menuAbout__send" type="submit" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button>
+                </div>
                 <p class="menuAbout__error" role="alert" hidden>Something went wrong — please try again.</p>
               </div>
               <p class="menuAbout__thanks" role="status" aria-live="polite" aria-hidden="true">Thanks — message sent.</p>
