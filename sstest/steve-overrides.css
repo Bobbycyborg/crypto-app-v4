@@ -233,14 +233,16 @@
 .subNav__menuItem {
   white-space: nowrap !important;
   padding-right: 10px !important;
-  color: #6a6a6a !important;
+  color: #111 !important;
   font-weight: 600 !important;
-  transition: color var(--sh-move) var(--sh-ease) !important;
+  opacity: 0.35;
+  transition: color var(--sh-move) var(--sh-ease), opacity var(--sh-move) var(--sh-ease) !important;
 }
 
 .subNav__menuItem.is-active {
   color: #111 !important;
   font-weight: 700 !important;
+  opacity: 1;
 }
 
 .subNav__menu:after,
@@ -2325,6 +2327,17 @@ body.sh-project-panel-info #shProjectInfo .projectInfo__content {
 .menu.menu--isExpanded.menu--isAboutVisible .subNav--about:has(.menuAbout.is-open),
 .menu.menu--isExpanded.menu--isAboutVisible .subNav--about:has(.menuAbout.is-closing) {
   height: auto !important;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .subNav--about > p,
+.menu.menu--isExpanded.menu--isAboutVisible .menuAbout__contactList a {
+  transition: opacity 400ms ease-out;
+}
+
+.menu.menu--isExpanded.menu--isAboutVisible .subNav--about:has(.menuAbout.is-open) > p,
+.menuAbout.is-open .menuAbout__contactList a[href^="mailto:"],
+.menuAbout.is-open .menuAbout__contactList a[href*="instagram"] {
+  opacity: 0.3;
 }
 
 .menuAbout__reveal {
